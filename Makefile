@@ -16,7 +16,7 @@ restart:
 	docker compose -f local.yml restart api
 
 psql:
-	docker compose -f local.yml exec postgres psql -U $${POSTGRES_USER} -d $${POSTGRES_DB}
+	docker compose -f local.yml exec postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
 
 migrate:
 	docker compose -f local.yml exec api alembic upgrade head

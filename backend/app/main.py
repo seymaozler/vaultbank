@@ -3,6 +3,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, status
 from fastapi.responses import JSONResponse
 
+from backend.app.api.main import api_router
+from backend.app.core.config import settings
 from backend.app.core.db import engine, init_db
 from backend.app.core.health import ServiceStatus, health_checker
 from backend.app.core.logging import get_logger
@@ -21,6 +23,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="VaultBank",
+    docs_url=f"{settings.API_V1_STR}/docs",
+    redoc_url=f"{settings.API_V1_STR}/redoc",
+    openapi_url=f"{settings.API_V1_STR}/openapi.json",
     lifespan=lifespan,
 )
 
@@ -37,3 +42,6 @@ async def health_check():
         status_code = status.HTTP_503_SERVICE_UNAVAILABLE
 
     return JSONResponse(status_code=status_code, content=health_status)
+
+
+app.include_router(api_router, prefix=settings.API_V1_STR)

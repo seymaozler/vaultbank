@@ -9,6 +9,10 @@ from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
+# SQLModel's autogenerate can render sqlmodel.sql.sqltypes.AutoString(...)
+# for string columns without adding this import itself — always import it
+# so every new migration is runnable without a manual fix.
+import sqlmodel
 ${imports if imports else ""}
 
 # revision identifiers, used by Alembic.

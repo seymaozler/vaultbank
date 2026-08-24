@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Account Security Alert{% endblock %}
+
+{% block header %}Account Temporarily Locked{% endblock %}
+
+{% block content %}
+<h2>Hello from {{ site_name }}!</h2>
+<p>Your account was temporarily locked after too many failed login attempts.</p>
+<p><strong>Locked at:</strong> {{ lockout_time }}</p>
+<p><strong>Will unlock at:</strong> {{ unlock_time }}</p>
+<p>This lock lasts {{ lockout_duration }} minutes. If this wasn't you, please contact support immediately.</p>
+{% endblock %}

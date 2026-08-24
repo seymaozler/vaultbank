@@ -1,0 +1,14 @@
+{% extends "base.txt" %}
+
+{% block header %}Account Temporarily Locked{% endblock %}
+
+{% block content %}
+Hello from {{ site_name }}!
+
+Your account was temporarily locked after too many failed login attempts.
+
+Locked at: {{ lockout_time }}
+Will unlock at: {{ unlock_time }}
+
+This lock lasts {{ lockout_duration }} minutes. If this wasn't you, please contact support immediately.
+{% endblock %}
